@@ -1,8 +1,11 @@
 package com.cgvsu.rasterizationfxapp;
 
 import com.cgvsu.rasterization.BarycentricTriangleRasterizer;
+import com.cgvsu.rasterization.CircleSector;
 import com.cgvsu.rasterization.ColorPoint;
 import com.cgvsu.rasterization.Point2D;
+import com.cgvsu.rasterization.ScanlineSectorRasterizer;
+import com.cgvsu.rasterization.SectorRasterizer;
 import com.cgvsu.rasterization.Triangle;
 import com.cgvsu.rasterization.TriangleRasterizer;
 import javafx.fxml.FXML;
@@ -19,6 +22,7 @@ public class RasterizationController {
     private Canvas canvas;
 
     private final TriangleRasterizer triangleRasterizer = new BarycentricTriangleRasterizer();
+    private final SectorRasterizer sectorRasterizer = new ScanlineSectorRasterizer();
 
     @FXML
     private void initialize() {
@@ -42,25 +46,17 @@ public class RasterizationController {
             return;
         }
 
-        // Классический RGB-треугольник
-        triangleRasterizer.fillTriangle(pixelWriter, width, height, new Triangle(
-                new ColorPoint(new Point2D(120, 460), Color.RED),
-                new ColorPoint(new Point2D(360, 120), Color.BLUE),
-                new ColorPoint(new Point2D(620, 440), Color.LIME)
-        ));
+        sectorRasterizer.fillSector(
+                pixelWriter,
+                width,
+                height,
+                new CircleSector(new Point2D(400, 300), 180, -45, 55, Color.YELLOW, Color.CRIMSON)
+        );
 
-        // Треугольник с частичным выходом за границы холста и другим порядком вершин
-        triangleRasterizer.fillTriangle(pixelWriter, width, height, new Triangle(
-                new ColorPoint(new Point2D(760, 80), Color.GOLD),
-                new ColorPoint(new Point2D(540, 140), Color.MAGENTA),
-                new ColorPoint(new Point2D(660, 290), Color.CYAN)
-        ));
-
-        // Вырожденный (коллинеарный) треугольник — не должен падать
-        triangleRasterizer.fillTriangle(pixelWriter, width, height, new Triangle(
-                new ColorPoint(new Point2D(50, 50), Color.BLACK),
-                new ColorPoint(new Point2D(100, 50), Color.BLACK),
-                new ColorPoint(new Point2D(150, 50), Color.BLACK)
-        ));
+//        triangleRasterizer.fillTriangle(pixelWriter, width, height, new Triangle(
+//                new ColorPoint(new Point2D(120, 460), Color.RED),
+//                new ColorPoint(new Point2D(360, 120), Color.BLUE),
+//                new ColorPoint(new Point2D(620, 440), Color.LIME)
+//        ));
     }
 }
